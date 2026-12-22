@@ -56,9 +56,20 @@ jobs:
     outputs:
       image_tags: ${{ steps.parse-tag.outputs.tag }}
     steps:
-      - uses: aica-technology/.github/.github/actions/docker-tag-from-git@v1.1.0
-        # v1.1.0
-        id: parse-tag
+      - id: parse-tag
+        env:
+          REF: ${{ github.ref }}
+          BRANCH: ${{ github.ref_name }}
+          RUN: ${{ github.run_number }}
+        run: |
+          if [[ "${BRANCH}" == "main" ]]; then
+            TAG="latest,main-${RUN}"
+          elif [[ "${REF}" == refs/tags/* ]]; then
+            TAG="${REF#refs/tags/}"
+          else
+            TAG="${BRANCH//\//-},${BRANCH//\//-}-${RUN}"
+          fi
+          echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
 
   build:
     name: Build

@@ -6,7 +6,6 @@ workflows:
     '.github/workflows/go.yaml':
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-go@v7.1.0'
-        - 'aica-technology/.github@v1.1.0'
         - 'louisbrunner/.github@main'
     '.github/workflows/lint.yml': []
 dependencies:
@@ -25,11 +24,6 @@ dependencies:
         commit: 'sha1-d8cbb8045d7f43706b9177cceb36c1f91a6644d5'
         owner_id: 44036562
         repo_id: 192624594
-    'aica-technology/.github@v1.1.0':
-        ref: 'v1.1.0'
-        commit: 'sha1-83d20715262fa13837974be85da35ff1d569730d'
-        owner_id: 49144095
-        repo_id: 589558652
     'louisbrunner/.github@main':
         ref: 'main'
         commit: 'sha1-00f6e8039b5e7dac4bd7eb372bc896940330c0cf'
